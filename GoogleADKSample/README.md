@@ -114,6 +114,23 @@ This will generate a complete `.html` file in the `output/` folder.
 
 ---
 
+## Key ADK Features Visible in the Code
+
+### Three Core ADK Concepts
+
+- **`SequentialAgent`** — the pipeline runs with zero routing code. No `if/else`, no manual "pass this to the next agent."
+- **`output_key`** — each `LlmAgent` saves its response to session state with one line: `output_key="design_plan"`. That's it.
+- **`{variable}` in instructions** — `html_agent` reads `{design_plan}` and `css_agent` reads `{design_plan}` automatically. ADK substitutes it at runtime.
+
+### Practical Benefits
+
+- `write_to_file` tool is only given to `assembler_agent` — not every agent. In a single-agent design you'd have to give every tool to the one agent and trust it not to misuse them.
+- Each agent is small, focused, and testable independently.
+- Adding a 6th agent (e.g. a `review_agent` that checks accessibility) is one line: add it to `sub_agents`.
+- Run with `python agent_runner.py` — you'll see 6 separate `event.author` values in the logs showing each agent firing in sequence.
+
+---
+
 ## 🛠️ Extending the Project
 
 You can easily:
